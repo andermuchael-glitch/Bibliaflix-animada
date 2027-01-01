@@ -19,26 +19,30 @@ jobs:
         run: |
           mkdir -p images videos audio
 
-      - name: Move images
+      - name: Move images from root
         run: |
-          find . -maxdepth 1 -type f \( -name "*.jpg" -o -name "*.jpeg" -o -name "*.png" \) -exec mv {} images/ \;
+          find . -maxdepth 1 -type f \( -name "*.jpg" -o -name "*.jpeg" -o -name "*.png" \) -exec mv {} images/ \; || true
 
-      - name: Move videos
+      - name: Move videos from root
         run: |
-          find . -maxdepth 1 -type f -name "*.mp4" -exec mv {} videos/ \;
+          find . -maxdepth 1 -type f -name "*.mp4" -exec mv {} videos/ \; || true
 
-      - name: Move audio
+      - name: Move audio from root
         run: |
-          find . -maxdepth 1 -type f -name "*.mp3" -exec mv {} audio/ \;
+          find . -maxdepth 1 -type f -name "*.mp3" -exec mv {} audio/ \; || true
+
+      - name: Remove leftover root media files (duplicates)
+        run: |
+          find . -maxdepth 1 -type f \( -name "*.jpg" -o -name "*.jpeg" -o -name "*.png" -o -name "*.mp4" -o -name "*.mp3" \) -delete || true
 
       - name: Commit and push changes
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
-          git add images/ videos/ audio/ || true
+          git add -A
           if git diff --cached --quiet; then
-            echo "No files to move"
+            echo "No changes to commit"
           else
-            git commit -m "Organize media files into folders"
+            git commit -m "Organize media files into folders and clean root"
             git push
           fi
