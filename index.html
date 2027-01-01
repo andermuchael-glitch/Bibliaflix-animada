@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#E50914">
+<link rel="manifest" href="manifest.json">
+<title>BíbliaFlix - Histórias Animadas da Bíblia</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: Arial, Helvetica, sans-serif; background: #141414; color: #fff; }
+  header { position: fixed; top: 0; width: 100%; z-index: 100; background: linear-gradient(to bottom, rgba(0,0,0,.7), transparent); padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; }
+  .logo { color: #E50914; font-size: 1.8rem; font-weight: 900; letter-spacing: -1px; }
+  .nav { display: flex; gap: 16px; flex-wrap: wrap; }
+  .nav a { color: #e5e5e5; text-decoration: none; font-size: .9rem; }
+  .hero { height: 70vh; background: linear-gradient(to bottom, transparent 30%, #141414), url('images/2aff086b-d663-4daa-a6be-5897426b8598.jpg') center/cover; display: flex; align-items: flex-end; padding: 0 30px 50px; }
+  .hero-content h1 { font-size: 2.8rem; font-weight: 700; text-shadow: 2px 2px 8px #000; }
+  .hero-content p { max-width: 480px; margin: 12px 0 20px; text-shadow: 1px 1px 4px #000; }
+  .buttons { display: flex; gap: 10px; }
+  .btn { padding: 10px 20px; border: none; border-radius: 4px; font-weight: 600; cursor: pointer; }
+  .btn-play { background: #fff; color: #000; }
+  .btn-info { background: rgba(109,109,110,.7); color: #fff; }
+  .row { padding: 18px 30px; }
+  .row h2 { font-size: 1.3rem; margin-bottom: 10px; }
+  .slider { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; }
+  .slider::-webkit-scrollbar { height: 5px; }
+  .slider::-webkit-scrollbar-thumb { background: #555; border-radius: 3px; }
+  .card { min-width: 200px; height: 112px; border-radius: 6px; overflow: hidden; position: relative; cursor: pointer; transition: transform .3s; flex-shrink: 0; }
+  .card:hover { transform: scale(1.07); z-index: 5; }
+  .card img { width: 100%; height: 100%; object-fit: cover; }
+  .card-title { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,.85)); padding: 16px 8px 6px; font-size: .8rem; opacity: 0; transition: opacity .3s; }
+  .card:hover .card-title { opacity: 1; }
+  .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.9); z-index: 200; justify-content: center; align-items: center; }
+  .modal-content { background: #181818; border-radius: 8px; max-width: 720px; width: 95%; overflow: hidden; position: relative; }
+  .modal video, .modal img { width: 100%; max-height: 380px; object-fit: cover; background: #000; }
+  .modal-body { padding: 20px; }
+  .modal-body h2 { font-size: 1.7rem; margin-bottom: 8px; }
+  .modal-body p { color: #ccc; line-height: 1.45; margin-bottom: 12px; }
+  .close { position: absolute; top: 10px; right: 16px; font-size: 1.8rem; cursor: pointer; z-index: 10; }
+  .audio-controls { margin-top: 10px; }
+  audio { width: 100%; margin-top: 8px; }
+  .install-btn { position: fixed; bottom: 20px; right: 20px; background: #E50914; color: #fff; border: none; padding: 12px 18px; border-radius: 6px; font-weight: 600; cursor: pointer; display: none; z-index: 50; }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">BÍBLIAFLIX</div>
+  <nav class="nav">
+    <a href="#">Início</a>
+    <a href="#">Antigo</a>
+    <a href="#">Novo</a>
+    <a href="#">Parábolas</a>
+    <a href="#">Minha Lista</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="hero-content">
+    <h1>A Criação</h1>
+    <p>No princípio, Deus criou os céus e a terra. Uma jornada épica pelo início de tudo.</p>
+    <div class="buttons">
+      <button class="btn btn-play" onclick="openStory('criacao')">▶ Assistir</button>
+      <button class="btn btn-info" onclick="openStory('criacao')">ℹ Mais Info</button>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <h2>Em Alta Agora</h2>
+  <div class="slider">
+    <div class="card" onclick="openStory('noah')"><img src="images/98524db1-b317-448c-996f-9791154ba2af.jpg"><div class="card-title">A Arca de Noé</div></div>
+    <div class="card" onclick="openStory('david')"><img src="images/bdeb0d6e-90c2-4ff3-8eb5-83138e232fc8.jpg"><div class="card-title">Davi e Golias</div></div>
+    <div class="card" onclick="openStory('jonas')"><img src="images/2dcf4fb3-cb2d-4c00-8867-f1630abb6642.jpg"><div class="card-title">Jonas e a Baleia</div></div>
+    <div class="card" onclick="openStory('daniel')"><img src="images/7cb199fa-3e33-4767-a797-4ef7b50bda85.jpg"><div class="card-title">Daniel na Cova dos Leões</div></div>
+    <div class="card" onclick="openStory('mar')"><img src="images/f8780766-363d-4942-b586-9856f1458de1.jpg"><div class="card-title">Mar Vermelho</div></div>
+    <div class="card" onclick="openStory('natividade')"><img src="images/c42fecf3-2295-4e1d-8a21-6799396b4d91.jpg"><div class="card-title">Nascimento de Jesus</div></div>
+  </div>
+</div>
+
+<div class="row">
+  <h2>Antigo Testamento</h2>
+  <div class="slider">
+    <div class="card" onclick="openStory('jose')"><img src="images/fed6d7e2-271b-4324-8d77-716773ab4baf.jpg"><div class="card-title">José e a Túnica Colorida</div></div>
+    <div class="card" onclick="openStory('moises')"><img src="images/52e19031-f172-4438-bc3c-b52c450586d2.jpg"><div class="card-title">Bebê Moisés</div></div>
+    <div class="card" onclick="openStory('sarca')"><img src="images/35afb413-23db-41d5-a08a-6ec135fba0cf.jpg"><div class="card-title">A Sarça Ardente</div></div>
+    <div class="card" onclick="openStory('sansao')"><img src="images/5b1bb59f-7c8c-42ad-af54-de68782829a6.jpg"><div class="card-title">Sansão e Dalila</div></div>
+    <div class="card" onclick="openStory('babel')"><img src="images/9d56ffca-82d5-4ee7-9b9b-4f5345419346.jpg"><div class="card-title">Torre de Babel</div></div>
+  </div>
+</div>
+
+<div class="row">
+  <h2>Novo Testamento & Parábolas</h2>
+  <div class="slider">
+    <div class="card" onclick="openStory('natividade')"><img src="images/c42fecf3-2295-4e1d-8a21-6799396b4d91.jpg"><div class="card-title">Nascimento de Jesus</div></div>
+    <div class="card" onclick="openStory('agua')"><img src="images/242622e8-6823-437e-b766-b0eedeff5fad.jpg"><div class="card-title">Jesus sobre as Águas</div></div>
+    <div class="card" onclick="openStory('cinco-mil')"><img src="images/7fdf620b-15e9-4afc-a408-42f4c9032a3c.jpg"><div class="card-title">Multiplicação dos Pães</div></div>
+    <div class="card" onclick="openStory('filho-prodigo')"><img src="images/f143e9b0-dacd-4f5d-a02e-c5421e3e4907.jpg"><div class="card-title">O Filho Pródigo</div></div>
+    <div class="card" onclick="openStory('ressurreicao')"><img src="images/0969a7d4-62bf-461d-a06f-2fcb70d7a9c1.jpg"><div class="card-title">A Ressurreição</div></div>
+  </div>
+</div>
+
+<div class="row">
+  <h2>Novas Histórias</h2>
+  <div class="slider">
+    <div class="card" onclick="openStory('caim')"><img src="images/aacca416-508a-43df-a491-b6a64547e673.jpg"><div class="card-title">Caim e Abel</div></div>
+    <div class="card" onclick="openStory('mandamentos')"><img src="images/c1edd3a6-a5aa-4340-ade1-c20e9168f86a.jpg"><div class="card-title">Os Dez Mandamentos</div></div>
+    <div class="card" onclick="openStory('jerico')"><img src="images/0c0f904c-71f7-44c5-a73b-9523aaef1c86.jpg"><div class="card-title">A Queda de Jericó</div></div>
+    <div class="card" onclick="openStory('ceia')"><img src="images/cac90f4a-0c2d-4519-b64c-e28d2cbc1c3f.jpg"><div class="card-title">A Última Ceia</div></div>
+    <div class="card" onclick="openStory('crucificacao')"><img src="images/7a768041-a2ce-4a2b-9fa9-115fb4b63f31.jpg"><div class="card-title">A Crucificação</div></div>
+    <div class="card" onclick="openStory('paulo')"><img src="images/949b8d14-55b6-4fdc-ba49-6965a92a1384.jpg"><div class="card-title">Conversão de Paulo</div></div>
+    <div class="card" onclick="openStory('eden')"><img src="images/64905332-5264-40f9-8df7-2646d38107a5.jpg"><div class="card-title">Jardim do Éden</div></div>
+    <div class="card" onclick="openStory('rute')"><img src="images/0426adc6-3fc2-46a1-b56d-29e1bc8fad12.jpg"><div class="card-title">Rute e Noemi</div></div>
+    <div class="card" onclick="openStory('ester')"><img src="images/bd4804f0-dfc6-467d-a5fe-f0de16f18c5e.jpg"><div class="card-title">A Rainha Ester</div></div>
+  </div>
+</div>
+
+<div id="modal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <video id="modal-video" controls playsinline poster="" style="display:none"></video>
+    <img id="modal-img" src="" alt="" style="display:none">
+    <div class="modal-body">
+      <h2 id="modal-title"></h2>
+      <p id="modal-desc"></p>
+      <div class="audio-controls">
+        <button class="btn btn-play" id="play-audio" style="display:none">🔊 Ouvir Narração</button>
+        <audio id="modal-audio" controls style="display:none"></audio>
+      </div>
+    </div>
+  </div>
+</div>
+
+<button id="installBtn" class="install-btn">Instalar App</button>
+
+<script>
+const stories = {
+  criacao: { title: "A Criação", img: "images/2aff086b-d663-4daa-a6be-5897426b8598.jpg", video: "videos/criacao.mp4", audio: "audio/criacao.mp3", desc: "No princípio criou Deus os céus e a terra. A terra era sem forma e vazia; e o Espírito de Deus pairava sobre as águas. E disse Deus: Haja luz. E houve luz. (Gênesis 1)" },
+  noah: { title: "A Arca de Noé", img: "images/98524db1-b317-448c-996f-9791154ba2af.jpg", video: "videos/noah.mp4", audio: "audio/noah.mp3", desc: "Deus ordenou a Noé construir uma arca para salvar sua família e os animais do dilúvio. Depois da chuva, o arco-íris tornou-se o sinal da aliança de Deus." },
+  david: { title: "Davi e Golias", img: "images/bdeb0d6e-90c2-4ff3-8eb5-83138e232fc8.jpg", video: "videos/david.mp4", audio: "audio/david.mp3", desc: "O jovem pastor Davi enfrentou o gigante Golias com uma funda e uma pedra, confiando em Deus." },
+  jonas: { title: "Jonas e a Baleia", img: "images/2dcf4fb3-cb2d-4c00-8867-f1630abb6642.jpg", desc: "Jonas tentou fugir da missão de Deus e foi engolido por um grande peixe. Três dias depois foi libertado." },
+  daniel: { title: "Daniel na Cova dos Leões", img: "images/7cb199fa-3e33-4767-a797-4ef7b50bda85.jpg", desc: "Por orar a Deus, Daniel foi lançado na cova dos leões. Um anjo fechou a boca dos leões e ele saiu ileso." },
+  natividade: { title: "O Nascimento de Jesus", img: "images/c42fecf3-2295-4e1d-8a21-6799396b4d91.jpg", video: "videos/natividade.mp4", audio: "audio/natividade.mp3", desc: "Em Belém nasceu o Salvador. Maria e José o colocaram numa manjedoura, e anjos anunciaram a boa notícia aos pastores." },
+  mar: { title: "A Travessia do Mar Vermelho", img: "images/f8780766-363d-4942-b586-9856f1458de1.jpg", desc: "Moisés estendeu a mão e Deus abriu o mar, permitindo que Israel passasse a pé enxuto." },
+  babel: { title: "A Torre de Babel", img: "images/9d56ffca-82d5-4ee7-9b9b-4f5345419346.jpg", desc: "Os homens tentaram construir uma torre que chegasse aos céus. Deus confundiu suas línguas e os espalhou." },
+  agua: { title: "Jesus Andando sobre as Águas", img: "images/242622e8-6823-437e-b766-b0eedeff5fad.jpg", desc: "Durante uma tempestade, Jesus caminhou sobre as águas até o barco dos discípulos." },
+  ressurreicao: { title: "A Ressurreição", img: "images/0969a7d4-62bf-461d-a06f-2fcb70d7a9c1.jpg", desc: "No terceiro dia o túmulo estava vazio. Jesus ressuscitou, vencendo a morte." },
+  jose: { title: "José e a Túnica Colorida", img: "images/fed6d7e2-271b-4324-8d77-716773ab4baf.jpg", desc: "José recebeu de seu pai uma túnica de muitas cores. Seus irmãos, com inveja, o venderam, mas Deus o usou para salvar a família." },
+  moises: { title: "O Bebê Moisés", img: "images/52e19031-f172-4438-bc3c-b52c450586d2.jpg", desc: "Para salvar Moisés do decreto do Faraó, sua mãe o colocou numa cestinha no rio Nilo. A filha do Faraó o encontrou e o criou." },
+  sarca: { title: "A Sarça Ardente", img: "images/35afb413-23db-41d5-a08a-6ec135fba0cf.jpg", desc: "Deus chamou Moisés através de uma sarça que ardia sem se consumir e o enviou para libertar Israel." },
+  sansao: { title: "Sansão e Dalila", img: "images/5b1bb59f-7c8c-42ad-af54-de68782829a6.jpg", desc: "Sansão, homem de grande força, foi enganado por Dalila que descobriu o segredo de seu poder." },
+  "cinco-mil": { title: "A Multiplicação dos Pães", img: "images/7fdf620b-15e9-4afc-a408-42f4c9032a3c.jpg", desc: "Jesus multiplicou cinco pães e dois peixes e alimentou uma multidão de cerca de cinco mil pessoas." },
+  "filho-prodigo": { title: "O Filho Pródigo", img: "images/f143e9b0-dacd-4f5d-a02e-c5421e3e4907.jpg", desc: "Um filho gastou tudo e voltou arrependido. Seu pai o recebeu com abraço e festa, mostrando o amor e o perdão de Deus." },
+  caim: { title: "Caim e Abel", img: "images/aacca416-508a-43df-a491-b6a64547e673.jpg", audio: "audio/caim.mp3", desc: "Caim e Abel trouxeram ofertas ao Senhor. Abel ofereceu o melhor de seu rebanho. Caim, por inveja, matou seu irmão." },
+  mandamentos: { title: "Os Dez Mandamentos", img: "images/c1edd3a6-a5aa-4340-ade1-c20e9168f86a.jpg", audio: "audio/mandamentos.mp3", desc: "No monte Sinai, Deus entregou a Moisés as tábuas da Lei, os Dez Mandamentos, escritos pelo dedo de Deus." },
+  jerico: { title: "A Queda de Jericó", img: "images/0c0f904c-71f7-44c5-a73b-9523aaef1c86.jpg", video: "videos/jerico.mp4", audio: "audio/jerico.mp3", desc: "Os israelitas marcharam ao redor de Jericó. No sétimo dia, ao som das trombetas, os muros desmoronaram." },
+  ceia: { title: "A Última Ceia", img: "images/cac90f4a-0c2d-4519-b64c-e28d2cbc1c3f.jpg", video: "videos/ceia.mp4", audio: "audio/ceia.mp3", desc: "Na última ceia, Jesus partiu o pão e deu o cálice aos discípulos, instituindo a nova aliança." },
+  crucificacao: { title: "A Crucificação", img: "images/7a768041-a2ce-4a2b-9fa9-115fb4b63f31.jpg", desc: "Jesus foi crucificado no Gólgota. Sobre a cruz, Ele disse: Está consumado. E entregou o espírito." },
+  paulo: { title: "A Conversão de Paulo", img: "images/949b8d14-55b6-4fdc-ba49-6965a92a1384.jpg", desc: "No caminho de Damasco, uma luz do céu brilhou ao redor de Saulo. Ele caiu por terra e ouviu a voz de Jesus." },
+  eden: { title: "O Jardim do Éden", img: "images/64905332-5264-40f9-8df7-2646d38107a5.jpg", desc: "Deus plantou um jardim no Éden e colocou o homem ali para o cultivar e guardar. Havia árvores agradáveis à vista e boas para alimento." },
+  rute: { title: "Rute e Noemi", img: "images/0426adc6-3fc2-46a1-b56d-29e1bc8fad12.jpg", desc: "Rute, a moabita, permaneceu fiel a Noemi e foi trabalhar nos campos de Boaz, tornando-se parte da linhagem de Davi." },
+  ester: { title: "A Rainha Ester", img: "images/bd4804f0-dfc6-467d-a5fe-f0de16f18c5e.jpg", desc: "Ester arriscou a vida para interceder por seu povo diante do rei, dizendo: Se eu perecer, perecerei." }
+};
+
+function openStory(id) {
+  const s = stories[id];
+  if (!s) return;
+  const modal = document.getElementById('modal');
+  const video = document.getElementById('modal-video');
+  const img = document.getElementById('modal-img');
+  const audio = document.getElementById('modal-audio');
+  const playAudioBtn = document.getElementById('play-audio');
+
+  document.getElementById('modal-title').textContent = s.title;
+  document.getElementById('modal-desc').textContent = s.desc;
+
+  video.style.display = 'none';
+  img.style.display = 'none';
+  audio.style.display = 'none';
+  playAudioBtn.style.display = 'none';
+
+  if (s.video) {
+    video.src = s.video;
+    video.poster = s.img;
+    video.style.display = 'block';
+    video.load();
+  } else {
+    img.src = s.img;
+    img.style.display = 'block';
+  }
+
+  if (s.audio) {
+    audio.src = s.audio;
+    playAudioBtn.style.display = 'inline-block';
+    playAudioBtn.onclick = () => { audio.style.display = 'block'; audio.play(); };
+  }
+
+  modal.style.display = 'flex';
+}
+
+function closeModal() {
+  document.getElementById('modal').style.display = 'none';
+  const video = document.getElementById('modal-video');
+  const audio = document.getElementById('modal-audio');
+  video.pause();
+  audio.pause();
+}
+
+window.onclick = e => { if (e.target.id === 'modal') closeModal(); };
+
+// PWA
+let deferredPrompt;
+const installBtn = document.getElementById('installBtn');
+
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  installBtn.style.display = 'block';
+});
+
+installBtn.addEventListener('click', async () => {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    const { outcome } = await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    installBtn.style.display = 'none';
+  }
+});
+
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js').catch(console.error);
+}
+</script>
+</body>
+</html>
