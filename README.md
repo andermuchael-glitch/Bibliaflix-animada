@@ -2,17 +2,22 @@
 
 Protótipo interativo de um app de histórias bíblicas com visual estilo Netflix.
 
-## Características
+## Como organizar os arquivos (importante)
 
-- Interface escura e imersiva (fundo #141414, acento vermelho #E50914)
-- Carrosséis horizontais de histórias
-- Thumbnails cinematográficos
-- Vídeos animados curtos para algumas histórias
-- Narração em áudio em português
-- Progressive Web App (PWA) — pode ser instalado no celular
-- Modal com vídeo + áudio + sinopse
+Se você subiu os arquivos de mídia (imagens, vídeos e áudios) na raiz do repositório:
 
-## Como usar
+1. Vá na aba **Actions** do repositório.
+2. Selecione o workflow **Organize Media Files**.
+3. Clique em **Run workflow** → **Run workflow**.
+
+O GitHub Actions vai mover automaticamente:
+- Arquivos `.jpg`, `.jpeg`, `.png` → pasta `images/`
+- Arquivos `.mp4` → pasta `videos/`
+- Arquivos `.mp3` → pasta `audio/`
+
+Depois disso o site funciona corretamente.
+
+## Como usar o site
 
 1. Clone o repositório:
    ```bash
@@ -20,54 +25,26 @@ Protótipo interativo de um app de histórias bíblicas com visual estilo Netfli
    cd Bibliaflix-animada
    ```
 
-2. Abra o `index.html` no navegador (ou sirva com um servidor local):
+2. Sirva localmente:
    ```bash
    python3 -m http.server 8000
    ```
-   Depois acesse `http://localhost:8000`
+   Acesse `http://localhost:8000`
 
-3. No celular (Chrome/Edge): abra o site e use “Adicionar à tela inicial” ou o botão “Instalar App”.
+3. Ou use GitHub Pages (se ativado) para hospedar.
 
-## Estrutura
+## Estrutura esperada
 
 ```
-bibliaflix/
-├── index.html          # App principal
-├── manifest.json       # PWA manifest
-├── sw.js               # Service Worker
-├── images/             # Thumbnails e ícones
-├── videos/             # Animações curtas
-└── audio/              # Narrações em português
+.
+├── index.html
+├── manifest.json
+├── sw.js
+├── images/     ← thumbnails e ícones
+├── videos/     ← animações .mp4
+└── audio/      ← narrações .mp3
 ```
 
 ## Histórias incluídas
 
-- A Criação
-- Arca de Noé
-- Davi e Golias
-- Jonas e a Baleia
-- Daniel na Cova dos Leões
-- Travessia do Mar Vermelho
-- Torre de Babel
-- José e a Túnica Colorida
-- Bebê Moisés
-- Sarça Ardente
-- Sansão e Dalila
-- Nascimento de Jesus
-- Jesus andando sobre as águas
-- Multiplicação dos Pães
-- Filho Pródigo
-- Ressurreição
-- Caim e Abel
-- Os Dez Mandamentos
-- Queda de Jericó
-- Última Ceia
-- Crucificação
-- Conversão de Paulo
-- Jardim do Éden
-- Rute e Noemi
-- Rainha Ester
-
-## Licença
-
-Este é um protótipo educacional. As imagens e vídeos foram gerados por IA.
+Criação, Arca de Noé, Davi e Golias, Jonas, Daniel, Mar Vermelho, Torre de Babel, José, Bebê Moisés, Sarça Ardente, Sansão, Natividade, Jesus sobre as águas, Multiplicação dos Pães, Filho Pródigo, Ressurreição, Caim e Abel, Dez Mandamentos, Queda de Jericó, Última Ceia, Crucificação, Conversão de Paulo, Jardim do Éden, Rute e Noemi, Rainha Ester.
