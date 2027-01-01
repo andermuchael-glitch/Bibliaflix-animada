@@ -1,0 +1,44 @@
+name: Organize Media Files
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  organize:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Create directories
+        run: |
+          mkdir -p images videos audio
+
+      - name: Move images
+        run: |
+          find . -maxdepth 1 -type f \( -name "*.jpg" -o -name "*.jpeg" -o -name "*.png" \) -exec mv {} images/ \;
+
+      - name: Move videos
+        run: |
+          find . -maxdepth 1 -type f -name "*.mp4" -exec mv {} videos/ \;
+
+      - name: Move audio
+        run: |
+          find . -maxdepth 1 -type f -name "*.mp3" -exec mv {} audio/ \;
+
+      - name: Commit and push changes
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add images/ videos/ audio/ || true
+          if git diff --cached --quiet; then
+            echo "No files to move"
+          else
+            git commit -m "Organize media files into folders"
+            git push
+          fi
