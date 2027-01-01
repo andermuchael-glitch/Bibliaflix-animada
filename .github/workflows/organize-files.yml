@@ -14,6 +14,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Create directories
         run: |
@@ -31,7 +33,7 @@ jobs:
         run: |
           find . -maxdepth 1 -type f -name "*.mp3" -exec mv {} audio/ \; || true
 
-      - name: Remove leftover root media files (duplicates)
+      - name: Remove leftover root media files
         run: |
           find . -maxdepth 1 -type f \( -name "*.jpg" -o -name "*.jpeg" -o -name "*.png" -o -name "*.mp4" -o -name "*.mp3" \) -delete || true
 
@@ -44,5 +46,6 @@ jobs:
             echo "No changes to commit"
           else
             git commit -m "Organize media files into folders and clean root"
+            git pull --rebase origin main
             git push
           fi
